@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1512">
+  <meta name="description" content="Pilotez votre Nissan Leaf à distance : climatisation, batterie et autonomie.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <title>Ma Nissan Leaf</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="login-overlay" class="overlay hidden">
+    <form id="login-form" class="card login-card">
+      <h1>Ma Nissan Leaf</h1>
+      <p>Entrez le mot de passe de l'application.</p>
+      <input type="password" id="login-password" placeholder="Mot de passe" autocomplete="current-password" required>
+      <button type="submit" class="btn btn-primary">Se connecter</button>
+      <p id="login-error" class="error hidden">Mot de passe incorrect.</p>
+    </form>
+  </div>
+
+  <header>
+    <div class="header-title">
+      <span class="logo">🌿</span>
+      <div>
+        <h1>Ma Nissan Leaf</h1>
+        <p id="car-model">Connexion…</p>
+      </div>
+    </div>
+    <span id="demo-badge" class="badge hidden">Mode démo</span>
+  </header>
+
+  <main>
+    <section class="card" id="battery-card">
+      <h2>Batterie</h2>
+      <div class="battery-row">
+        <div class="gauge">
+          <svg viewBox="0 0 120 120">
+            <circle class="gauge-bg" cx="60" cy="60" r="52"/>
+            <circle id="gauge-arc" class="gauge-arc" cx="60" cy="60" r="52"/>
+          </svg>
+          <span id="battery-level">--%</span>
+        </div>
+        <div class="battery-info">
+          <div class="info-line"><span class="label">Autonomie</span><span id="range-off">-- km</span></div>
+          <div class="info-line"><span class="label">Avec clim</span><span id="range-on">-- km</span></div>
+          <div class="chips">
+            <span id="plug-chip" class="chip">—</span>
+            <span id="charge-chip" class="chip">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="climate-card">
+      <h2>Climatisation</h2>
+      <div class="climate-row">
+        <div class="climate-state">
+          <span id="climate-state-label" class="state off">Éteinte</span>
+          <div class="temps">
+            <div class="temp-block">
+              <span class="label">Intérieure</span>
+              <span id="temp-interior" class="big-temp">--°</span>
+            </div>
+            <div class="temp-block">
+              <span class="label">Extérieure</span>
+              <span id="temp-exterior" class="big-temp">--°</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-block">
+        <label for="target-temp">Température souhaitée : <strong id="target-value">21 °C</strong></label>
+        <input type="range" id="target-temp" min="16" max="26" step="1" value="21">
+      </div>
+      <div class="climate-actions">
+        <button id="btn-start" class="btn btn-primary">▶ Démarrer la clim</button>
+        <button id="btn-stop" class="btn btn-danger">■ Arrêter</button>
+      </div>
+      <p id="hvac-next" class="note hidden"></p>
+    </section>
+
+    <section class="footer-card">
+      <p id="last-updated">Dernière mise à jour : --</p>
+      <div class="footer-actions">
+        <button id="btn-fetch" class="btn btn-ghost">↻ Actualiser</button>
+        <button id="btn-wake" class="btn btn-ghost">⚡ Réveiller la voiture</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
